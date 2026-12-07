@@ -17,6 +17,7 @@ import { ThemeProvider } from "@/lib/theme";
 import { BrandMetaSync } from "@/components/site/brand-meta-sync";
 import { SiteChrome } from "@/components/site/chrome";
 import { Toaster } from "@/components/ui/sonner";
+import { HOME_DESCRIPTION, HOME_TITLE, OG_IMAGE, STORE_NAME } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
@@ -85,18 +86,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Tech Gadgets PK — Precision Tech, Monochrome" },
-      {
-        name: "description",
-        content:
-          "Tech Gadgets PK builds precision audio, wearables, smart home and desk hardware in small runs, documented in full.",
-      },
-      { name: "author", content: "Tech Gadgets PK" },
-      { property: "og:title", content: "Tech Gadgets PK — Precision Tech, Monochrome" },
-      {
-        property: "og:description",
-        content: "Precision consumer electronics, documented in full.",
-      },
+      { title: HOME_TITLE },
+      { name: "description", content: HOME_DESCRIPTION },
+      { name: "author", content: "Abdullah Malik (Fluxwright)" },
+      { name: "theme-color", content: "#0a0a0a" },
+      { property: "og:site_name", content: STORE_NAME },
+      { property: "og:title", content: HOME_TITLE },
+      { property: "og:description", content: HOME_DESCRIPTION },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:locale", content: "en_PK" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -116,6 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://api.fontshare.com/v2/css?f[]=clash-display@600,700,500&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
     ],
   }),
   shellComponent: RootShell,

@@ -3,20 +3,10 @@ import { X } from "lucide-react";
 import { Eyebrow, Stars } from "@/components/site/focus";
 import { ComparePageSkeleton } from "@/components/site/skeletons";
 import { money, useStore } from "@/lib/store";
+import { noindexHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/compare")({
-  head: () => ({
-    meta: [
-      { title: "Compare Products — Aperture" },
-      {
-        name: "description",
-        content:
-          "Put two or three Aperture products side by side and compare their published specifications.",
-      },
-      { property: "og:title", content: "Compare Products — Aperture" },
-      { property: "og:description", content: "Compare Aperture products spec for spec." },
-    ],
-  }),
+  head: () => noindexHead("/compare", "Compare Gadgets | Tech Gadgets PK", "Compare gadgets side by side at Tech Gadgets PK."),
   component: Compare,
 });
 

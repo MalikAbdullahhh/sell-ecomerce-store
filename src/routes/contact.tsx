@@ -9,22 +9,10 @@ import { contactApi } from "@/lib/api";
 import { sendContact } from "@/lib/fw-contact";
 import { usePageContent } from "@/lib/page-content";
 import { cn } from "@/lib/utils";
+import { breadcrumbJsonLd, seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — Tech Gadgets PK" },
-      {
-        name: "description",
-        content: "Get in touch with Tech Gadgets PK support.",
-      },
-      { property: "og:title", content: "Contact — Tech Gadgets PK" },
-      {
-        property: "og:description",
-        content: "Get in touch with Tech Gadgets PK support.",
-      },
-    ],
-  }),
+  head: () => seoHead("/contact", "Contact Tech Gadgets PK", "Contact Tech Gadgets PK. This MERN ecommerce demo was built by Abdullah Malik at Fluxwright \u2014 use the form for questions about the store or a project.", { jsonLd: breadcrumbJsonLd([{"name": "Home", "path": "/"}, {"name": "Contact", "path": "/contact"}]) }),
   component: Contact,
 });
 

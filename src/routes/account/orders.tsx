@@ -7,20 +7,10 @@ import { mediaUrl, orderApi, type OrderDoc } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { money, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
+import { noindexHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/account/orders")({
-  head: () => ({
-    meta: [
-      { title: "Order History — Aperture Account" },
-      {
-        name: "description",
-        content:
-          "Track shipments, download invoices and start a return from your Aperture order history.",
-      },
-      { property: "og:title", content: "Order History — Aperture" },
-      { property: "og:description", content: "Track shipments and start returns." },
-    ],
-  }),
+  head: () => noindexHead("/account/orders", "Order History | Tech Gadgets PK", "Your Tech Gadgets PK orders."),
   component: Orders,
 });
 

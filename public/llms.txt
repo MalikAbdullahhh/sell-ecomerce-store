@@ -1,0 +1,20 @@
+# Tech Gadgets PK
+
+> Tech Gadgets PK is a full-stack MERN ecommerce website with an admin panel, built by Abdullah Malik at Fluxwright, with its complete source code public on GitHub.
+
+Tech Gadgets PK is a working demo of an online tech gadgets shop for Pakistan, not a real shop: products, prices, stock and reviews are sample data and orders are not fulfilled. The storefront is server-rendered React (TanStack Start) with categories, search, filters, product comparison, wishlist, cart, customer accounts and a three-step checkout with Cash on Delivery or online bank transfer, plus WhatsApp ordering; prices are in Pakistani rupees. The admin panel has dashboard stats (orders, revenue, order status) and manages products, categories, orders, reviews, testimonials, trending picks, journal, newsletter, inquiries, users, settings and editable page sections. The backend is Node.js + Express 5 + MongoDB (Mongoose) with JWT auth, Cloudinary image uploads and Nodemailer emails. Both run on Cloudflare Workers.
+
+## Pages
+
+- [Home](https://tech-gadgets-pk.fluxwright.co/): what the project is, features and FAQ
+- [Shop](https://tech-gadgets-pk.fluxwright.co/shop): the demo catalogue with filters
+- [About](https://tech-gadgets-pk.fluxwright.co/about): the store story
+- [FAQ](https://tech-gadgets-pk.fluxwright.co/faq): delivery, Cash on Delivery, returns and warranty answers
+- [Journal](https://tech-gadgets-pk.fluxwright.co/journal): articles about the products
+- [Contact](https://tech-gadgets-pk.fluxwright.co/contact): contact form
+- [Source code on GitHub](https://github.com/MalikAbdullahhh/sell-ecomerce-store): React storefront in src/, Express + MongoDB API in backend/
+
+## About
+
+- Built by [Abdullah Malik](https://abdullahmalik.work), full-stack and AI developer ([GitHub](https://github.com/MalikAbdullahhh), [LinkedIn](https://www.linkedin.com/in/abdullahmalik7/))
+- Studio: [Fluxwright](https://www.fluxwright.co) — designs and builds AI agents, automation, websites, web apps and ecommerce stores

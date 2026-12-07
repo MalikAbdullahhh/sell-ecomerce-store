@@ -15,27 +15,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ShopPageSkeleton } from "@/components/site/skeletons";
 import { usePageContent } from "@/lib/page-content";
 import { useStore } from "@/lib/store";
+import { breadcrumbJsonLd, seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (search: Record<string, unknown>): { category?: string } => {
     const category = typeof search.category === "string" ? search.category : undefined;
     return category ? { category } : {};
   },
-  head: () => ({
-    meta: [
-      { title: "Shop All Products — Aperture" },
-      {
-        name: "description",
-        content:
-          "Browse Aperture audio, wearables, smart home, optics and desk hardware. Filter by price, brand, rating and finish.",
-      },
-      { property: "og:title", content: "Shop All Products — Aperture" },
-      {
-        property: "og:description",
-        content: "Filter the full Aperture catalogue by price, brand, rating and finish.",
-      },
-    ],
-  }),
+  head: () => seoHead("/shop", "Shop Tech Gadgets in Pakistan (Demo) | Tech Gadgets PK", "Browse the Tech Gadgets PK demo catalogue: audio, wearables, smart home, desk and power gear in rupees, with filters, compare and Cash on Delivery checkout.", { jsonLd: breadcrumbJsonLd([{"name": "Home", "path": "/"}, {"name": "Shop", "path": "/shop"}]) }),
   component: Shop,
 });
 

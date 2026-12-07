@@ -3,19 +3,10 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Eyebrow } from "@/components/site/focus";
 import { GIFT_FEE, money, useStore } from "@/lib/store";
+import { noindexHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({
-    meta: [
-      { title: "Your Cart — Aperture" },
-      {
-        name: "description",
-        content: "Review your Aperture order, add gift wrapping and apply a discount code.",
-      },
-      { property: "og:title", content: "Your Cart — Aperture" },
-      { property: "og:description", content: "Review your Aperture order before checkout." },
-    ],
-  }),
+  head: () => noindexHead("/cart", "Your Cart | Tech Gadgets PK", "Review your Tech Gadgets PK order before checkout."),
   component: CartPage,
 });
 

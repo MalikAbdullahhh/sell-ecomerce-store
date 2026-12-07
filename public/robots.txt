@@ -1,2 +1,32 @@
+# Tech Gadgets PK — MERN ecommerce website with admin panel by Abdullah Malik (Fluxwright)
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /myadminlogin
+Disallow: /account
+Disallow: /cart
+Disallow: /checkout
+Disallow: /wishlist
+
+# AI search and answer engines are welcome
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
+Allow: /
+Disallow: /admin
+Disallow: /myadminlogin
+Disallow: /account
+Disallow: /cart
+Disallow: /checkout
+Disallow: /wishlist
+
+Sitemap: https://tech-gadgets-pk.fluxwright.co/sitemap.xml

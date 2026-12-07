@@ -488,7 +488,20 @@ function Footer() {
           ))}
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/55 md:flex-row md:items-center md:justify-between">
-          <span>{copyright}</span>
+          <span>
+            {copyright} · Demo store built by{" "}
+            <a href="https://abdullahmalik.work" className="underline underline-offset-4 hover:text-paper">
+              Abdullah Malik
+            </a>{" "}
+            at{" "}
+            <a href="https://www.fluxwright.co" className="underline underline-offset-4 hover:text-paper">
+              Fluxwright
+            </a>{" "}
+            ·{" "}
+            <a href="https://github.com/MalikAbdullahhh/sell-ecomerce-store" className="underline underline-offset-4 hover:text-paper">
+              Source code
+            </a>
+          </span>
           <span>{brand.paymentsText}</span>
         </div>
       </div>

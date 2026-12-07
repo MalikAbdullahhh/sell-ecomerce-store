@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { API_URL } from "@/lib/api";
 
-// TODO: replace with your project URL once a project name or custom domain is set.
-const BASE_URL = "";
+import { SITE_URL } from "@/lib/seo";
+
+const BASE_URL = SITE_URL;
 
 interface SitemapEntry {
   path: string;
@@ -32,20 +33,14 @@ export const Route = createFileRoute("/sitemap.xml")({
           fetchJson<{ docs: { slug: string }[] }>("/cms/legal"),
         ]);
 
+        const today = new Date().toISOString().slice(0, 10);
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/shop", changefreq: "daily", priority: "0.9" },
-          { path: "/compare", changefreq: "monthly", priority: "0.5" },
-          { path: "/wishlist", changefreq: "monthly", priority: "0.4" },
-          { path: "/search", changefreq: "monthly", priority: "0.4" },
-          { path: "/cart", changefreq: "monthly", priority: "0.3" },
-          { path: "/checkout", changefreq: "monthly", priority: "0.3" },
           { path: "/about", changefreq: "monthly", priority: "0.7" },
           { path: "/journal", changefreq: "weekly", priority: "0.7" },
           { path: "/faq", changefreq: "monthly", priority: "0.6" },
           { path: "/contact", changefreq: "monthly", priority: "0.6" },
-          { path: "/account", changefreq: "yearly", priority: "0.3" },
-          { path: "/account/orders", changefreq: "yearly", priority: "0.3" },
           ...(productsRes?.products || []).map((p) => ({
             path: `/product/${p.slug}`,
             changefreq: "weekly" as const,
@@ -67,7 +62,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,
-            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
+            `    <lastmod>${e.lastmod || today}</lastmod>`,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,

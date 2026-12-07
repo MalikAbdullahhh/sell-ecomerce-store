@@ -47,6 +47,7 @@ import { catalogApi, mediaThumbUrl, mediaUrl, reviewApi } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { consumePrimedProduct } from "@/lib/product-nav-cache";
 import { cn } from "@/lib/utils";
+import { breadcrumbJsonLd, seoHead } from "@/lib/seo";
 
 const spring = { type: "spring" as const, stiffness: 420, damping: 28, mass: 0.7 };
 export const Route = createFileRoute("/product/$slug")({
@@ -67,23 +68,22 @@ export const Route = createFileRoute("/product/$slug")({
   // Paint destination immediately — never keep the previous page (home) on screen.
   pendingMs: 0,
   pendingComponent: () => <ProductDetailSkeleton />,
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Product not found — Aperture" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "Product not found | Tech Gadgets PK" }, { name: "robots", content: "noindex" }],
       };
     }
     const p = loaderData.product;
-    return {
-      meta: [
-        { title: `${p.name} — ${p.brand} | Aperture` },
-        { name: "description", content: p.short },
-        { property: "og:title", content: `${p.name} — Aperture` },
-        { property: "og:description", content: p.short },
-        { property: "og:image", content: p.images[0] },
-        { name: "twitter:image", content: p.images[0] },
-      ],
-    };
+    const image = p.images[0] ? mediaUrl(p.images[0]) : undefined;
+    return seoHead(`/product/${params.slug}`, `${p.name} — ${p.brand} | Tech Gadgets PK`, p.short, {
+      image,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Shop", path: "/shop" },
+        { name: p.name, path: `/product/${params.slug}` },
+      ]),
+    });
   },
   component: ProductPage,
 });

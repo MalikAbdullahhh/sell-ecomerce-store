@@ -4,6 +4,7 @@ import { Brackets, Eyebrow } from "@/components/site/focus";
 import { Rail } from "@/components/site/rail";
 import { JournalArticleSkeleton } from "@/components/site/skeletons";
 import { catalogApi, mediaUrl, type JournalDoc } from "@/lib/api";
+import { breadcrumbJsonLd, seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/journal/$slug")({
   loader: async ({ params }) => {
@@ -15,23 +16,21 @@ export const Route = createFileRoute("/journal/$slug")({
     }
   },
   pendingComponent: () => <JournalArticleSkeleton />,
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Article not found — Aperture" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "Article not found | Tech Gadgets PK" }, { name: "robots", content: "noindex" }],
       };
     }
     const p = loaderData.post;
-    return {
-      meta: [
-        { title: `${p.title} — Aperture Journal` },
-        { name: "description", content: p.excerpt },
-        { property: "og:title", content: p.title },
-        { property: "og:description", content: p.excerpt },
-        { property: "og:image", content: p.image },
-        { name: "twitter:image", content: p.image },
-      ],
-    };
+    return seoHead(`/journal/${params.slug}`, `${p.title} | Tech Gadgets PK Journal`, p.excerpt, {
+      image: p.image ? mediaUrl(p.image) : undefined,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Journal", path: "/journal" },
+        { name: p.title, path: `/journal/${params.slug}` },
+      ]),
+    });
   },
   component: PostPage,
 });

@@ -8,20 +8,10 @@ import { cn } from "@/lib/utils";
 import { discountApi, orderApi, mediaUrl, type OrderResponse } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { toast } from "sonner";
+import { noindexHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({
-    meta: [
-      { title: "Checkout — Aperture" },
-      {
-        name: "description",
-        content: "Three-step checkout with Cash on Delivery or card payment.",
-      },
-      { property: "og:title", content: "Checkout — Aperture" },
-      { property: "og:description", content: "Complete your Aperture order." },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => noindexHead("/checkout", "Checkout | Tech Gadgets PK", "Three-step checkout with Cash on Delivery or online bank transfer."),
   component: Checkout,
 });
 

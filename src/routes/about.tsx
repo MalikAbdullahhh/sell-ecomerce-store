@@ -4,22 +4,10 @@ import { Section } from "@/components/site/rail";
 import { AboutPageSkeleton } from "@/components/site/skeletons";
 import { mediaUrl } from "@/lib/api";
 import { usePageContent } from "@/lib/page-content";
+import { breadcrumbJsonLd, seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Tech Gadgets PK" },
-      {
-        name: "description",
-        content: "Learn more about Tech Gadgets PK.",
-      },
-      { property: "og:title", content: "About — Tech Gadgets PK" },
-      {
-        property: "og:description",
-        content: "Learn more about Tech Gadgets PK.",
-      },
-    ],
-  }),
+  head: () => seoHead("/about", "About Tech Gadgets PK \u2014 MERN Ecommerce Project", "About Tech Gadgets PK, a MERN ecommerce website with an admin panel built by Abdullah Malik at Fluxwright. React SSR, Express and MongoDB; source on GitHub.", { jsonLd: breadcrumbJsonLd([{"name": "Home", "path": "/"}, {"name": "About", "path": "/about"}]) }),
   component: About,
 });
 

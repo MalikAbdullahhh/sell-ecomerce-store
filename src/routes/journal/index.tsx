@@ -3,22 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { Eyebrow, FocusIn } from "@/components/site/focus";
 import { JournalIndexSkeleton } from "@/components/site/skeletons";
 import { catalogApi, mediaUrl } from "@/lib/api";
+import { breadcrumbJsonLd, seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/journal/")({
-  head: () => ({
-    meta: [
-      { title: "Journal — Notes from the Aperture Bench" },
-      {
-        name: "description",
-        content: "Process, engineering and field notes from the Aperture workshop in Rotterdam.",
-      },
-      { property: "og:title", content: "Journal — Notes from the Aperture Bench" },
-      {
-        property: "og:description",
-        content: "Process, engineering and field notes from the workshop.",
-      },
-    ],
-  }),
+  head: () => seoHead("/journal", "Journal \u2014 Gadget Notes & Guides | Tech Gadgets PK", "Notes and guides from the Tech Gadgets PK journal on audio, wearables, smart home and desk tech, part of a MERN ecommerce website demo.", { jsonLd: breadcrumbJsonLd([{"name": "Home", "path": "/"}, {"name": "Journal", "path": "/journal"}]) }),
   component: JournalIndex,
 });
 

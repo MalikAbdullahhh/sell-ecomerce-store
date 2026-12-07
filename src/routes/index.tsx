@@ -16,23 +16,11 @@ import { HomePageSkeleton, Skeleton } from "@/components/site/skeletons";
 import { FALLBACK_TESTIMONIALS } from "@/data/catalog";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { StoreFaq, StoreIntro } from "@/components/site/store-about";
+import { HOME_DESCRIPTION, HOME_TITLE, homeJsonLd, seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Tech Gadgets PK — Precision Tech, Strictly Monochrome" },
-      {
-        name: "description",
-        content:
-          "Audio, wearables, smart home and desk hardware built to published tolerances. Free shipping over $75, Cash on Delivery available.",
-      },
-      { property: "og:title", content: "Tech Gadgets PK — Precision Tech, Strictly Monochrome" },
-      {
-        property: "og:description",
-        content: "Precision consumer electronics built in small runs and documented in full.",
-      },
-    ],
-  }),
+  head: () => seoHead("/", HOME_TITLE, HOME_DESCRIPTION, { jsonLd: homeJsonLd() }),
   component: Index,
 });
 
@@ -226,7 +214,14 @@ function Index() {
     return () => window.clearTimeout(t);
   }, [catalogLoading, settings]);
 
-  if (!pageLoaded) return <HomePageSkeleton />;
+  if (!pageLoaded)
+    return (
+      <>
+        <HomePageSkeleton />
+        <StoreIntro />
+        <StoreFaq />
+      </>
+    );
 
   const heroSlides = (hero.slides || []).filter((s) => s.image || s.title);
   const promiseItems = (promises.items || []).filter((i) => i.title?.trim());
@@ -234,6 +229,8 @@ function Index() {
   return (
     <>
       <HeroCarousel slides={heroSlides} autoplaySeconds={hero.autoplaySeconds} />
+
+      <StoreIntro />
 
       {/* Flash sale */}
       {flash.visible !== false && (flash.title?.trim() || flash.eyebrow?.trim()) && (
@@ -411,6 +408,8 @@ function Index() {
           reviewsLabel={ratingBand.reviewsLabel}
         />
       )}
+
+      <StoreFaq />
 
       {/* Newsletter */}
       {settings?.newsletter?.enabled !== false && (

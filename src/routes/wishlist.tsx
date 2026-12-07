@@ -3,16 +3,10 @@ import { Eyebrow } from "@/components/site/focus";
 import { ProductCard } from "@/components/site/product-card";
 import { WishlistPageSkeleton } from "@/components/site/skeletons";
 import { useStore } from "@/lib/store";
+import { noindexHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/wishlist")({
-  head: () => ({
-    meta: [
-      { title: "Wishlist — Aperture" },
-      { name: "description", content: "Products you have saved for later at Aperture." },
-      { property: "og:title", content: "Wishlist — Aperture" },
-      { property: "og:description", content: "Products you have saved for later." },
-    ],
-  }),
+  head: () => noindexHead("/wishlist", "Wishlist | Tech Gadgets PK", "Products you have saved for later at Tech Gadgets PK."),
   component: Wishlist,
 });
 

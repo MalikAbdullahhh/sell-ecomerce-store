@@ -7,22 +7,10 @@ import { AccountSkeleton } from "@/components/site/skeletons";
 import { authApi, mediaUrl, type UserAddress } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/store";
+import { noindexHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/account/")({
-  head: () => ({
-    meta: [
-      { title: "Sign In or Create an Account — Aperture" },
-      {
-        name: "description",
-        content: "Access your Aperture order history, tracking and warranty registrations.",
-      },
-      { property: "og:title", content: "Sign In — Aperture" },
-      {
-        property: "og:description",
-        content: "Access your Aperture orders and warranty registrations.",
-      },
-    ],
-  }),
+  head: () => noindexHead("/account", "Sign In or Create an Account | Tech Gadgets PK", "Sign in to see your Tech Gadgets PK order history."),
   component: Account,
 });
 

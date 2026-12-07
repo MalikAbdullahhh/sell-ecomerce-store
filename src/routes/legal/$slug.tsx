@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Eyebrow } from "@/components/site/focus";
 import { LegalPageSkeleton } from "@/components/site/skeletons";
 import { cmsApi, type LegalDocApi } from "@/lib/api";
+import { seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/legal/$slug")({
   loader: async ({ params }) => {
@@ -14,21 +15,14 @@ export const Route = createFileRoute("/legal/$slug")({
     }
   },
   pendingComponent: () => <LegalPageSkeleton />,
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Policy not found — Aperture" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "Policy not found | Tech Gadgets PK" }, { name: "robots", content: "noindex" }],
       };
     }
     const d = loaderData.doc;
-    return {
-      meta: [
-        { title: `${d.title} — Aperture` },
-        { name: "description", content: d.summary || "" },
-        { property: "og:title", content: `${d.title} — Aperture` },
-        { property: "og:description", content: d.summary || "" },
-      ],
-    };
+    return seoHead(`/legal/${params.slug}`, `${d.title} | Tech Gadgets PK`, d.summary || `${d.title} for Tech Gadgets PK.`);
   },
   component: LegalPage,
 });

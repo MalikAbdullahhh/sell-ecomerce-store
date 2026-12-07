@@ -106,7 +106,7 @@ export function HeroCarousel({
                     )}
 
                     {active.title && (
-                      <h1 className="text-3xl font-light tracking-tight leading-[1.1] sm:text-4xl md:text-5xl lg:text-6xl text-balance">
+                      <h2 className="text-3xl font-light tracking-tight leading-[1.1] sm:text-4xl md:text-5xl lg:text-6xl text-balance">
                         {active.title.split("\n").map((line, idx) => (
                           <span key={idx} className="block overflow-hidden py-0.5">
                             <motion.span
@@ -119,7 +119,7 @@ export function HeroCarousel({
                             </motion.span>
                           </span>
                         ))}
-                      </h1>
+                      </h2>
                     )}
 
                     {active.subtitle && (

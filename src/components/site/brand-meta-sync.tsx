@@ -9,17 +9,14 @@ export function BrandMetaSync() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
-    let next = retitleWithBrand(document.title, name);
-    if (pathname === "/" && tagline) {
-      next = `${name} — ${tagline}`;
-    }
+    // The home page title comes from the route's SEO head(); only rebrand legacy template titles.
+    const next = retitleWithBrand(document.title, name);
     if (next !== document.title) document.title = next;
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) {
       const content = ogTitle.getAttribute("content") || "";
-      const updated =
-        pathname === "/" && tagline ? `${name} — ${tagline}` : retitleWithBrand(content, name);
+      const updated = retitleWithBrand(content, name);
       if (updated !== content) ogTitle.setAttribute("content", updated);
     }
   }, [name, tagline, pathname]);

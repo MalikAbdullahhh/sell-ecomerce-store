@@ -11,23 +11,10 @@ import {
 import { FaqPageSkeleton } from "@/components/site/skeletons";
 import { cmsApi } from "@/lib/api";
 import { usePageContent } from "@/lib/page-content";
+import { breadcrumbJsonLd, seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: [
-      { title: "FAQ — Orders, Returns, Payments | Aperture" },
-      {
-        name: "description",
-        content:
-          "Answers on delivery times, Cash on Delivery, the 30-day return window, warranty and spare parts.",
-      },
-      { property: "og:title", content: "FAQ — Orders, Returns, Payments | Aperture" },
-      {
-        property: "og:description",
-        content: "Answers on delivery, returns, payments and warranty.",
-      },
-    ],
-  }),
+  head: () => seoHead("/faq", "FAQ \u2014 Delivery, Cash on Delivery & Returns | Tech Gadgets PK", "Answers on delivery, Cash on Delivery, returns, warranty and payments at Tech Gadgets PK, a MERN ecommerce website demo with an admin panel.", { jsonLd: breadcrumbJsonLd([{"name": "Home", "path": "/"}, {"name": "FAQ", "path": "/faq"}]) }),
   component: Faq,
 });
 

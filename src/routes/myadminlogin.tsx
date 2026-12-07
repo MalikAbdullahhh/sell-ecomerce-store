@@ -5,12 +5,11 @@ import { adminBtn, adminField, Field } from "@/components/admin/field";
 import { ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useBrand } from "@/lib/store";
+import { noindexHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/myadminlogin")({
   component: AdminLogin,
-  head: () => ({
-    meta: [{ title: "Admin Login — Aperture" }],
-  }),
+  head: () => noindexHead("/myadminlogin", "Admin Login | Tech Gadgets PK", "Staff sign-in for the Tech Gadgets PK admin."),
 });
 
 function AdminLogin() {

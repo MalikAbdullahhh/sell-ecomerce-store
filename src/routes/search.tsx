@@ -3,22 +3,13 @@ import { useMemo, useState } from "react";
 import { Eyebrow } from "@/components/site/focus";
 import { ProductCard } from "@/components/site/product-card";
 import { useStore } from "@/lib/store";
+import { noindexHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/search")({
   validateSearch: (search: Record<string, unknown>) => ({
     q: typeof search.q === "string" ? search.q : "",
   }),
-  head: () => ({
-    meta: [
-      { title: "Search Results — Aperture" },
-      {
-        name: "description",
-        content: "Search the Aperture catalogue of audio, wearables, smart home and desk hardware.",
-      },
-      { property: "og:title", content: "Search Results — Aperture" },
-      { property: "og:description", content: "Search the full Aperture catalogue." },
-    ],
-  }),
+  head: () => noindexHead("/search", "Search Gadgets | Tech Gadgets PK", "Search the Tech Gadgets PK catalogue of audio, wearables, smart home and desk tech."),
   component: SearchPage,
 });
 
